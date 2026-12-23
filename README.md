@@ -11,7 +11,7 @@ the click-to-move logic of Ghostty's `Screen.promptClickLine` and
 
 ## Dependencies
 
-Terminal is built on [orbital-toolkit](https://github.com/dot-linux/dot-toolkit)
+Terminal is built on [orbital-toolkit](https://github.com/dot-linux/orbital-toolkit)
 and libghostty-vt 1.0, linked statically; install both first. libghostty-vt
 is found as the pkg-config module `orbital-ghostty-vt`, which the Dot
 package `orbital-ghostty-vt-dev` provides.
