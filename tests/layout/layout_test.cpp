@@ -30,7 +30,7 @@
 #include "terminalwindow.h"
 #include "windows.h"
 
-using namespace dot;
+using namespace orbital;
 
 // Runs the loop until the condition holds, for at most five seconds.
 static bool waitFor(const std::function<bool()>& condition)

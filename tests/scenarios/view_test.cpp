@@ -15,7 +15,7 @@
 
 #include "scenario.h"
 
-using namespace dot;
+using namespace orbital;
 
 TEST(ViewTest, FindGoesFromNewestToOlderWithSmartCase)
 {

@@ -15,7 +15,7 @@
 #include "boxdrawing.h"
 #include "cellfont.h"
 
-using namespace dot;
+using namespace orbital;
 using term::BoxDrawing;
 using term::CellFont;
 

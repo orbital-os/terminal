@@ -16,7 +16,7 @@
 #include "terminalwindow.h"
 #include "windows.h"
 
-using namespace dot;
+using namespace orbital;
 
 static void printHelp(const char* program)
 {

@@ -12,7 +12,7 @@
 
 #include "scenario.h"
 
-using namespace dot;
+using namespace orbital;
 
 static bool asksForBracketedPaste(ui::TestDriver& driver)
 {

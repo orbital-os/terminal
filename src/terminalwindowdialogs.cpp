@@ -13,10 +13,10 @@
 #include "processhelper.h"
 #include "settingsdialog.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
-using dot::i18n::trn;
-namespace strings = dot::base::strings;
+using namespace orbital::ui;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
+namespace strings = orbital::base::strings;
 
 void TerminalWindow::showSettings()
 {
@@ -38,7 +38,7 @@ void TerminalWindow::showAbout()
     m_aboutDialog->setIconSource("utilities-terminal");
     m_aboutDialog->onClosed = [this] {
         std::shared_ptr<AboutDialog> doomed(std::move(m_aboutDialog));
-        dot::base::EventLoop::current()->post([doomed] {});
+        orbital::base::EventLoop::current()->post([doomed] {});
     };
     m_aboutDialog->show();
 }

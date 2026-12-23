@@ -10,7 +10,7 @@
 
 #include "ui/glyph_run.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Painter;
 }
 
@@ -54,21 +54,21 @@ public:
 
     // Clusters of one style and colour, their origins at device x from the
     // painter's origin, on a baseline in device pixels.
-    void draw(dot::ui::Painter& painter, int style, dot::ui::Color color, double baseline,
-              std::span<const dot::ui::GlyphCluster> clusters);
+    void draw(orbital::ui::Painter& painter, int style, orbital::ui::Color color, double baseline,
+              std::span<const orbital::ui::GlyphCluster> clusters);
 
     // Shaped clusters kept for all styles.
     size_t cachedClusters() const;
 
 private:
-    dot::ui::FontSpec spec(int style) const;
+    orbital::ui::FontSpec spec(int style) const;
     void updateMetrics();
 
     std::string m_family = "Monospace";
     double m_pointSize = 10;
     double m_scale = 1;
     CellMetrics m_metrics;
-    std::unique_ptr<dot::ui::GlyphRenderer> m_renderers[4];
+    std::unique_ptr<orbital::ui::GlyphRenderer> m_renderers[4];
 };
 
 }

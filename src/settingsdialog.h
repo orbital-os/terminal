@@ -9,7 +9,7 @@
 
 #include "base/signal.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogWindow;
 class RowComboBox;
 class Slider;
@@ -36,8 +36,8 @@ private:
     void update();
 
     TerminalWindow* m_window;
-    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
+    std::unique_ptr<orbital::ui::DialogWindow> m_dialog;
     SettingsContent* m_content = nullptr;
     bool m_shown = false;
-    dot::base::Subscription m_settingsChanged;
+    orbital::base::Subscription m_settingsChanged;
 };

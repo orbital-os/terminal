@@ -37,9 +37,9 @@ void Windows::release(TerminalWindow* window)
 
     std::shared_ptr<TerminalWindow> released(std::move(*found));
     m_windows.erase(found);
-    dot::base::EventLoop::current()->post([released, this] {
+    orbital::base::EventLoop::current()->post([released, this] {
         // The last window takes the application with it.
         if (m_windows.empty())
-            dot::ui::Application::instance()->quit();
+            orbital::ui::Application::instance()->quit();
     });
 }

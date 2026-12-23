@@ -16,7 +16,7 @@ class Session;
 class TerminalView;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class Menu;
 class ScrollBar;
 }
@@ -26,7 +26,7 @@ class TerminalWindow;
 
 // One tab: a shell on a pty, its terminal view with the scroll bar over its
 // right margin, the find bar and the context menu.
-class TerminalPage : public dot::ui::View
+class TerminalPage : public orbital::ui::View
 {
 public:
     // `path` is where the shell starts ("$PWD", "$HOME" or a directory),
@@ -57,18 +57,18 @@ public:
     // A drop: paths and links as one shell word each, text pasted.
     void dropUrls(const std::vector<std::string>& urls);
 
-    dot::base::Signal<> titleChanged;
+    orbital::base::Signal<> titleChanged;
     // The shell ended.
-    dot::base::Signal<> terminalClosed;
+    orbital::base::Signal<> terminalClosed;
 
 protected:
     void layout() override;
-    bool canDrop(const dot::ui::DropOffer& offer) const override;
-    uint32_t dragUpdate(const dot::ui::DragEvent& event) override;
-    uint32_t drop(const dot::ui::DragEvent& event) override;
+    bool canDrop(const orbital::ui::DropOffer& offer) const override;
+    uint32_t dragUpdate(const orbital::ui::DragEvent& event) override;
+    uint32_t drop(const orbital::ui::DragEvent& event) override;
 
 private:
-    bool handleShortcut(const dot::ui::KeyEvent& event);
+    bool handleShortcut(const orbital::ui::KeyEvent& event);
     void openMenu(double x, double y);
     void updateScrollBar();
 
@@ -77,11 +77,11 @@ private:
     std::vector<std::string> m_command;
     std::unique_ptr<term::Session> m_session;
     term::TerminalView* m_terminal;
-    dot::ui::ScrollBar* m_scrollBar;
+    orbital::ui::ScrollBar* m_scrollBar;
     FindBar* m_findBar = nullptr;
-    std::unique_ptr<dot::ui::Menu> m_menu;
-    dot::base::Timer m_scrollActivity;
-    std::vector<dot::base::Subscription> m_connections;
+    std::unique_ptr<orbital::ui::Menu> m_menu;
+    orbital::base::Timer m_scrollActivity;
+    std::vector<orbital::base::Subscription> m_connections;
 
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 

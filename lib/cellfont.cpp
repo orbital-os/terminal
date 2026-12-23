@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace ui = dot::ui;
+namespace ui = orbital::ui;
 
 namespace term {
 

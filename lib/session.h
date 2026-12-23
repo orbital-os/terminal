@@ -81,11 +81,11 @@ public:
     // Hangs up the program; finished follows.
     void close();
 
-    dot::base::Signal<> finished;
-    dot::base::Signal<> titleChanged;
-    dot::base::Signal<> bell;
+    orbital::base::Signal<> finished;
+    orbital::base::Signal<> titleChanged;
+    orbital::base::Signal<> bell;
     // After each read of program output.
-    dot::base::Signal<> outputReceived;
+    orbital::base::Signal<> outputReceived;
 
 private:
     struct Foreground
@@ -116,9 +116,9 @@ private:
 
     bool m_closing = false;
     bool m_destroying = false;
-    dot::base::Timer m_foregroundCheck;
-    dot::base::Timer m_titleLater;
-    dot::base::Timer m_finishLater;
+    orbital::base::Timer m_foregroundCheck;
+    orbital::base::Timer m_titleLater;
+    orbital::base::Timer m_finishLater;
 };
 
 }

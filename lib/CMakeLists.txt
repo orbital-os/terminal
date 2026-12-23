@@ -21,7 +21,7 @@ target_compile_definitions(terminal-emulator PRIVATE
     SHELL_INTEGRATION_DIR="${CMAKE_INSTALL_FULL_DATADIR}/dot-terminal/shell-integration")
 target_link_libraries(terminal-emulator
     PUBLIC
-        Dot::ToolkitBase
+        Orbital::ToolkitBase
         PkgConfig::GHOSTTY_VT
     PRIVATE
         PkgConfig::PCRE2
@@ -39,7 +39,7 @@ add_library(terminal-display STATIC
 target_link_libraries(terminal-display
     PUBLIC
         terminal-emulator
-        Dot::Toolkit
+        Orbital::Toolkit
     PRIVATE
         PkgConfig::XKBCOMMON
 )

@@ -25,9 +25,9 @@
 #include "terminalsettings.h"
 #include "terminalwindow.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 static std::vector<std::string> themeLabels()
 {
@@ -448,7 +448,7 @@ void SettingsDialog::show()
         m_content = m_dialog->setContent<SettingsContent>(m_window);
         m_dialog->onClosed = [this] {
             m_content = nullptr;
-            dot::base::EventLoop::current()->post([this] { m_dialog.reset(); });
+            orbital::base::EventLoop::current()->post([this] { m_dialog.reset(); });
         };
     }
     update();

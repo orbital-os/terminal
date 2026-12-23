@@ -12,7 +12,7 @@
 
 #include "base/strings.h"
 
-namespace strings = dot::base::strings;
+namespace strings = orbital::base::strings;
 
 namespace term {
 

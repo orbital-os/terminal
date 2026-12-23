@@ -10,7 +10,7 @@
 #include "base/strings.h"
 #include "base/url.h"
 
-namespace strings = dot::base::strings;
+namespace strings = orbital::base::strings;
 
 namespace term {
 
@@ -144,9 +144,9 @@ std::map<std::string, std::optional<std::string>> proxyEnvironment(const std::st
         const std::string user = stringOf(value("system/proxy/http", "authentication-user"));
         if (value("system/proxy/http", "use-authentication") == "true" && !user.empty()) {
             const std::string password = stringOf(value("system/proxy/http", "authentication-password"));
-            login = dot::base::url::percentEncoded(user);
+            login = orbital::base::url::percentEncoded(user);
             if (!password.empty())
-                login += ":" + dot::base::url::percentEncoded(password);
+                login += ":" + orbital::base::url::percentEncoded(password);
             login += "@";
         }
 
@@ -187,8 +187,8 @@ std::map<std::string, std::optional<std::string>> proxyEnvironment(const std::st
 
 std::map<std::string, std::optional<std::string>> proxyEnvironment()
 {
-    const std::string path = dot::base::paths::configHome() + "/glib-2.0/settings/keyfile";
-    return proxyEnvironment(dot::base::file::read(path).value_or(std::string()));
+    const std::string path = orbital::base::paths::configHome() + "/glib-2.0/settings/keyfile";
+    return proxyEnvironment(orbital::base::file::read(path).value_or(std::string()));
 }
 
 }

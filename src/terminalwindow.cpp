@@ -36,11 +36,11 @@
 #include "terminalsettings.h"
 #include "windows.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
-namespace strings = dot::base::strings;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
+namespace strings = orbital::base::strings;
 
 static constexpr double kHeaderHeight = 32;
 static constexpr double kWindowControlSize = 16;
@@ -323,7 +323,7 @@ private:
     RectF m_zoomRect;
     double m_zoomOpacity = 0;
     double m_bellOpacity = 0;
-    dot::base::Timer m_zoomHide;
+    orbital::base::Timer m_zoomHide;
     std::unique_ptr<Animation> m_zoomFade;
     std::unique_ptr<Animation> m_bellFade;
 };
@@ -356,7 +356,7 @@ TerminalWindow::TerminalWindow(Windows& windows, TerminalSettings& settings, Opt
         // Later, not from inside the tab bar's own handler: taking the tab out
         // changes the tabs it is running over.
         std::weak_ptr<bool> alive = m_alive;
-        dot::base::EventLoop::current()->post([this, alive, index, position] {
+        orbital::base::EventLoop::current()->post([this, alive, index, position] {
             if (alive.lock())
                 detachTab(index, position);
         });
@@ -534,11 +534,11 @@ void TerminalWindow::attach(TerminalPage* page)
     page->setTerminalWindow(this);
     // Looked up when the shell exits: closing other tabs shifts the index,
     // and a tab dragged into another window closes there.
-    std::vector<dot::base::Subscription>& connections = m_pageConnections[page];
+    std::vector<orbital::base::Subscription>& connections = m_pageConnections[page];
     connections.push_back(page->terminalClosed.connect([this, page] {
         const int index = indexOfPage(page);
         if (index >= 0)
-            dot::base::EventLoop::current()->post([alive = std::weak_ptr<bool>(m_alive), this, page] {
+            orbital::base::EventLoop::current()->post([alive = std::weak_ptr<bool>(m_alive), this, page] {
                 if (alive.lock() && indexOfPage(page) >= 0)
                     closeTab(indexOfPage(page));
             });
@@ -853,7 +853,7 @@ void TerminalWindow::buildMainMenu()
 {
     m_window->setMainMenu(nullptr);
     m_mainMenu = std::make_unique<Menu>();
-    const uint32_t ctrlShift = dot::ui::ControlModifier | dot::ui::ShiftModifier;
+    const uint32_t ctrlShift = orbital::ui::ControlModifier | orbital::ui::ShiftModifier;
 
     Menu* application = m_mainMenu->addSubmenu(tr("Terminal"));
     application->setRole(MenuRole::Application);
@@ -935,11 +935,11 @@ void TerminalWindow::buildMainMenu()
 
     Menu* view = m_mainMenu->addSubmenu(tr("View"));
     const size_t bigger = view->addItem(tr("Bigger"), [this] { zoom(1); });
-    view->setItemKeyEquivalent(bigger, "=", dot::ui::ControlModifier);
+    view->setItemKeyEquivalent(bigger, "=", orbital::ui::ControlModifier);
     const size_t smaller = view->addItem(tr("Smaller"), [this] { zoom(-1); });
-    view->setItemKeyEquivalent(smaller, "-", dot::ui::ControlModifier);
+    view->setItemKeyEquivalent(smaller, "-", orbital::ui::ControlModifier);
     const size_t actualSize = view->addItem(tr("Actual Size"), [this] { zoom(0); });
-    view->setItemKeyEquivalent(actualSize, "0", dot::ui::ControlModifier);
+    view->setItemKeyEquivalent(actualSize, "0", orbital::ui::ControlModifier);
     view->addSeparator();
     const size_t fullScreen = view->addItem(tr("Enter Full Screen"), [this] { toggleFullScreen(); });
     view->setItemKeyEquivalent(fullScreen, "F11", 0);
@@ -955,7 +955,7 @@ void TerminalWindow::buildMainMenu()
     const size_t previousTab = windowMenu->addItem(tr("Show Previous Tab"), [this] { cycleTab(-1); });
     windowMenu->setItemKeyEquivalent(previousTab, "Tab", ctrlShift);
     const size_t nextTab = windowMenu->addItem(tr("Show Next Tab"), [this] { cycleTab(1); });
-    windowMenu->setItemKeyEquivalent(nextTab, "Tab", dot::ui::ControlModifier);
+    windowMenu->setItemKeyEquivalent(nextTab, "Tab", orbital::ui::ControlModifier);
     const size_t moveLeft = windowMenu->addItem(tr("Move Tab Left"), [this] { moveCurrentTab(-1); });
     const size_t moveRight = windowMenu->addItem(tr("Move Tab Right"), [this] { moveCurrentTab(1); });
     windowMenu->onAboutToShow = [this, windowMenu, previousTab, nextTab, moveLeft, moveRight] {
