@@ -12,7 +12,7 @@ namespace orbital::base {
 class Settings;
 }
 
-// The terminal's settings in ~/.config/dot/terminal.conf, one object for
+// The terminal's settings in ~/.config/orbital/terminal.conf, one object for
 // every window of the process, so a change shows in all of them at once.
 class TerminalSettings
 {

@@ -95,14 +95,14 @@ int main(int argc, char** argv)
     }
 
     ui::Application app(argc, argv);
-    app.setApplicationId("dot-terminal");
-    i18n::setDomain("dot-terminal");
+    app.setApplicationId("orbital-terminal");
+    i18n::setDomain("orbital-terminal");
 
     TerminalSettings settings(TerminalSettings::defaultPath());
     Windows windows(settings);
 
     TerminalWindow::Options options;
-    // Given on the command line: dot-terminal --workdir <dir> -e <command>.
+    // Given on the command line: orbital-terminal --workdir <dir> -e <command>.
     options.startDirectory = workdir.empty() ? "$PWD" : workdir;
     options.command = command;
     windows.create(std::move(options));

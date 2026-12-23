@@ -35,9 +35,9 @@ TEST(ShellIntegrationTest, BashReadsTheScriptInPosixMode)
     Pty::Options options = launch({"/usr/bin/bash", "--norc", "-i"});
     ASSERT_TRUE(integrateShell(kScripts, options));
     EXPECT_EQ(options.arguments, (std::vector<std::string>{"/usr/bin/bash", "--posix", "-i"}));
-    EXPECT_EQ(options.environment["ENV"], kScripts + "/bash/dot-terminal.bash");
-    EXPECT_EQ(options.environment["DOT_TERMINAL_BASH_INJECT"], "1 --norc");
-    EXPECT_EQ(options.copies["DOT_TERMINAL_BASH_ENV"], "ENV");
+    EXPECT_EQ(options.environment["ENV"], kScripts + "/bash/orbital-terminal.bash");
+    EXPECT_EQ(options.environment["ORBITAL_TERMINAL_BASH_INJECT"], "1 --norc");
+    EXPECT_EQ(options.copies["ORBITAL_TERMINAL_BASH_ENV"], "ENV");
 
     // A command, or POSIX mode asked for, is left alone.
     for (const auto& arguments : {std::vector<std::string>{"bash", "-c", "true"},
@@ -56,11 +56,11 @@ TEST(ShellIntegrationTest, ZshAndFishFindTheirScriptsThroughTheEnvironment)
     ASSERT_TRUE(integrateShell(kScripts, zsh));
     EXPECT_EQ(zsh.arguments, std::vector<std::string>{"/usr/bin/zsh"});
     EXPECT_EQ(zsh.environment["ZDOTDIR"], kScripts + "/zsh");
-    EXPECT_EQ(zsh.copies["DOT_TERMINAL_ZSH_ZDOTDIR"], "ZDOTDIR");
+    EXPECT_EQ(zsh.copies["ORBITAL_TERMINAL_ZSH_ZDOTDIR"], "ZDOTDIR");
 
     Pty::Options fish = launch({"fish"});
     ASSERT_TRUE(integrateShell(kScripts, fish));
-    EXPECT_EQ(fish.environment["DOT_TERMINAL_SHELL_INTEGRATION_XDG_DIR"], kScripts);
+    EXPECT_EQ(fish.environment["ORBITAL_TERMINAL_SHELL_INTEGRATION_XDG_DIR"], kScripts);
     EXPECT_EQ(fish.prefixes["XDG_DATA_DIRS"].first, kScripts);
 
     Pty::Options sh = launch({"/bin/sh"});

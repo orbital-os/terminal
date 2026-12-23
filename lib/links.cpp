@@ -16,7 +16,7 @@ namespace strings = orbital::base::strings;
 
 namespace term {
 
-// URLs with a scheme, absolute and dot-relative paths, and bare relative
+// URLs with a scheme, absolute and orbital-relative paths, and bare relative
 // paths with a dot in them, matched as the reference terminal's default
 // link pattern does; see the README.
 static const std::string& linkPattern()

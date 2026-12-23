@@ -49,7 +49,7 @@ static constexpr double kWindowControlSize = 16;
 static constexpr double kTabBarHeight = 34;
 static constexpr double kTrackBottom = 4;
 // What a tab dragged between windows of this process carries.
-static constexpr const char* kTabMimeType = "application/x-dot-terminal-tab";
+static constexpr const char* kTabMimeType = "application/x-orbital-terminal-tab";
 // The "+" button at the tab bar's end.
 static constexpr double kNewTabButtonSize = 28;
 // From the track's end and from the window's edge to the button.

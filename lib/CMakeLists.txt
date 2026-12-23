@@ -1,6 +1,6 @@
 # libghostty-vt as a static library under a name of Dot's own, so it is
 # linked in whole and nothing of it is needed at run time.
-pkg_check_modules(GHOSTTY_VT REQUIRED IMPORTED_TARGET dot-ghostty-vt)
+pkg_check_modules(GHOSTTY_VT REQUIRED IMPORTED_TARGET orbital-ghostty-vt)
 pkg_check_modules(XKBCOMMON REQUIRED IMPORTED_TARGET xkbcommon)
 pkg_check_modules(PCRE2 REQUIRED IMPORTED_TARGET libpcre2-8)
 
@@ -18,7 +18,7 @@ add_library(terminal-emulator STATIC
 )
 target_include_directories(terminal-emulator PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(terminal-emulator PRIVATE
-    SHELL_INTEGRATION_DIR="${CMAKE_INSTALL_FULL_DATADIR}/dot-terminal/shell-integration")
+    SHELL_INTEGRATION_DIR="${CMAKE_INSTALL_FULL_DATADIR}/orbital-terminal/shell-integration")
 target_link_libraries(terminal-emulator
     PUBLIC
         Orbital::ToolkitBase

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(dot-terminal VERSION 1.0 LANGUAGES CXX)
+project(orbital-terminal VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -28,10 +28,10 @@ target_include_directories(${PROJECT_NAME} PRIVATE src)
 target_link_libraries(${PROJECT_NAME} PRIVATE terminal-display)
 
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(DIRECTORY shell-integration DESTINATION ${CMAKE_INSTALL_DATADIR}/dot-terminal)
+install(DIRECTORY shell-integration DESTINATION ${CMAKE_INSTALL_DATADIR}/orbital-terminal)
 
-dot_add_translations(dot-terminal SOURCES src DESKTOP_FILES dot-terminal.desktop)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-terminal.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+dot_add_translations(orbital-terminal SOURCES src DESKTOP_FILES orbital-terminal.desktop)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/orbital-terminal.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)
